@@ -1,0 +1,1 @@
+{"challenge_module":"Challenge","definition_names":["Erdos123.IsDComplete","Erdos123.PairwiseCoprime"],"enable_nanoda":true,"permitted_axioms":["propext","Quot.sound","Classical.choice"],"solution_module":"Solution","theorem_names":["Erdos123.erdos_123","Erdos123.erdos_123.variants.erdos_lewin_3_5_7"]}

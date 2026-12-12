@@ -27,8 +27,8 @@ jobs:
       - name: Audit sorries and axioms
         run: |
           set -o pipefail
-          lake env lean Solution.lean | tee axioms.txt
-          if grep -q "declaration uses 'sorry'" axioms.txt; then
+          lake env lean -DwarningAsError=true Solution.lean | tee axioms.txt
+          if grep -Eq "declaration uses .sorry.|sorryAx" axioms.txt; then
             echo "SORRY found in audited path"; exit 1
           fi
           if grep -rnE "^[[:space:]]*(sorry|admit)([[:space:]]|$)" Solution.lean Solution/Port.lean; then
@@ -37,9 +37,14 @@ jobs:
           python3 - <<'PY'
           import re, pathlib
           s = pathlib.Path('axioms.txt').read_text()
-          groups = re.findall(r'depends on axioms: \[(.*?)\]', s, flags=re.S)
-          assert len(groups) == 2, groups
-          for group in groups:
-              assert set(x.strip() for x in group.split(',') if x.strip()) <= {'propext', 'Classical.choice', 'Quot.sound'}, group
-          print("axioms OK:", groups)
+          for name in ['Erdos123.erdos_123', 'Erdos123.erdos_123.variants.erdos_lewin_3_5_7', 'Erdos123.snug_antichain']:
+              m = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", s)
+              if m:
+                  axioms = {x.strip() for x in m.group(1).split(',') if x.strip()}
+              elif re.search(re.escape("'" + name + "'") + r" does not depend on any axioms", s):
+                  axioms = set()
+              else:
+                  raise SystemExit("Missing report: " + name)
+              assert axioms <= {'propext', 'Classical.choice', 'Quot.sound'}, (name, axioms)
+              print(name, sorted(axioms))
           PY

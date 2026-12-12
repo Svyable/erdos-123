@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# DRAFT — not submitted. Palomar submission is Sven's per-action decision.
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 123: {a^k b^l c^m} is d-complete for pairwise coprime a, b, c > 1"
+  description: >-
+    Lean 4 formalization of Erdős Problem 123 as stated in
+    google-deepmind/formal-conjectures
+    (FormalConjectures/ErdosProblems/123.lean, main 9c07ad10):
+    erdos_123 (main theorem) and
+    erdos_123.variants.erdos_lewin_3_5_7 (Erdos-Lewin 3,5,7 case,
+    corollary). The Lean formalization (Star Fleet Math, Claude
+    Fable 5, Colin Snyder, Formal Conjectures authors; Alexeev per
+    formal-conjectures) is ported in Solution/Port.lean with
+    attribution under a renamed namespace; Solution.lean proves the
+    formal-conjectures and ported definitions agree and derives the
+    variant. The open snug variant is not claimed. No Palomar entry
+    for 123 in the full registry scan of 2026-12-11. Classical
+    formalization/port — not new mathematics, not a novel resolution.
+  authors:
+    - "Star Fleet Math"
+    - "Colin Snyder"
+    - "Sven Hardy Benson"
+  license: "unknown (ported source repository carries no top-level license file; original authors retain all rights in Solution/Port.lean)"
+  responsible_maintainers:
+    - "Sven Hardy Benson"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B05"]
+
+sources:
+  - title: "d-complete sequences of integers"
+    authors: ["Paul Erdős", "Mordechai Lewin"]
+    id: "ErLe96"
+    type: "paper"
+    location: "Math. Comp. (1996), 837-840"
+    relationship: "formalizes"
+    note: "Proves the 3,5,7 case; here a corollary of the main theorem."
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos123.lean"
+    relationship: "adapts"
+    note: "Ported verbatim apart from module header, attribution header, namespace rename Erdos123 -> Erdos123Port, and removal of trailing #print axioms; see PORT-CHANGES.md."

@@ -73,7 +73,7 @@ theorem isDComplete_iff (A : Set ℕ) :
   · rintro ⟨N, hN⟩
     refine ⟨N, fun n hn => ?_⟩
     obtain ⟨s, hsA, hprim, hsum⟩ := hN n hn
-    refine ⟨s, fun x hx => hsA (Finset.mem_coe.mp hx), ?_, hsum⟩
+    refine ⟨s, fun x hx => hsA x (Finset.mem_coe.mp hx), ?_, hsum⟩
     intro x hx y hy hxy
     exact hprim (Finset.mem_coe.mp hx) (Finset.mem_coe.mp hy) hxy
 
@@ -89,9 +89,9 @@ theorem smooth3_eq (a b c : ℕ) :
   · intro hx
     obtain ⟨u, hu, v, hv, rfl⟩ := Set.mem_mul.mp hx
     obtain ⟨u', hu', w, hw, rfl⟩ := Set.mem_mul.mp hu
-    obtain ⟨k, hk⟩ := Submonoid.mem_powers_iff.mp hu'
-    obtain ⟨l, hl⟩ := Submonoid.mem_powers_iff.mp hw
-    obtain ⟨m, hm⟩ := Submonoid.mem_powers_iff.mp hv
+    obtain ⟨k, hk⟩ := (Submonoid.mem_powers_iff _ _).mp hu'
+    obtain ⟨l, hl⟩ := (Submonoid.mem_powers_iff _ _).mp hw
+    obtain ⟨m, hm⟩ := (Submonoid.mem_powers_iff _ _).mp hv
     exact ⟨k, l, m, by rw [← hk, ← hl, ← hm]⟩
 
 /-- fc `PairwiseCoprime` implies the ported `PairwiseCoprime3`. -/

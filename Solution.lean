@@ -116,7 +116,7 @@ theorem erdos_123.variants.erdos_lewin_3_5_7 :
   apply erdos_123 3 (by norm_num) 5 (by norm_num) 7 (by norm_num)
   intro i j hij
   fin_cases i <;> fin_cases j <;>
-    simp_all [Function.onFun, Nat.Coprime] <;> norm_num [Nat.Coprime]
+    simp_all [Function.onFun, Nat.Coprime]
 
 end Erdos123
 

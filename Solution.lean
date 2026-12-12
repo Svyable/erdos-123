@@ -122,3 +122,48 @@ end Erdos123
 
 #print axioms Erdos123.erdos_123
 #print axioms Erdos123.erdos_123.variants.erdos_lewin_3_5_7
+
+
+namespace Erdos123
+
+/-- Exact FormalConjectures definition, 9c07ad10. -/
+def IsSnug (ε : ℝ) (A : Finset ℕ) : Prop :=
+  ∃ hA : A.Nonempty, ∀ a ∈ A, a < (1 + ε) * A.min' hA
+
+theorem snug_antichain {ε : ℝ} {A : Finset ℕ}
+    (hε : ε ≤ 1) (hs : IsSnug ε A) :
+    IsAntichain (· ∣ ·) (A : Set ℕ) := by
+  obtain ⟨hA, hsnug⟩ := hs
+  intro x hx y hy hxy hd
+  have hxA : x ∈ A := Finset.mem_coe.mp hx
+  have hyA : y ∈ A := Finset.mem_coe.mp hy
+  have hxmin : A.min' hA ≤ x := Finset.min'_le A x hxA
+  have hymin : A.min' hA ≤ y := Finset.min'_le A y hyA
+  have hypos : 0 < y := by
+    by_contra h
+    have hy0 : y = 0 := by omega
+    have hm0 : A.min' hA = 0 := by omega
+    have hh := hsnug y hyA
+    rw [hy0, hm0] at hh
+    norm_num at hh
+  obtain ⟨k, hk⟩ := hd
+  have hk2 : 2 ≤ k := by
+    by_contra h
+    have hk01 : k = 0 ∨ k = 1 := by omega
+    rcases hk01 with rfl | rfl
+    · simp at hk
+      omega
+    · exact hxy (by simpa using hk.symm)
+  have hlow : 2 * x ≤ y := by
+    rw [hk, Nat.mul_comm 2 x]
+    exact Nat.mul_le_mul_left x hk2
+  have hu := hsnug y hyA
+  have hm : (A.min' hA : ℝ) ≤ (x : ℝ) := by exact_mod_cast hxmin
+  have hmul : (1 + ε) * (A.min' hA : ℝ) ≤ 2 * (A.min' hA : ℝ) :=
+    mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+  have hl : 2 * (x : ℝ) ≤ (y : ℝ) := by exact_mod_cast hlow
+  linarith
+
+end Erdos123
+
+#print axioms Erdos123.snug_antichain
